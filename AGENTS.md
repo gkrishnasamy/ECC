@@ -161,6 +161,15 @@ Test types (all required):
 
 Troubleshoot failures: check test isolation → verify mocks → fix implementation (not tests, unless tests are wrong).
 
+## Development Rules
+
+- Understand the existing implementation before editing.
+- For complex tasks, propose a plan before implementation.
+- Prefer minimal, targeted changes.
+- Avoid unnecessary dependencies.
+- Document architectural decisions in the project's existing docs structure.
+- Report assumptions, blockers, and unresolved issues.
+
 ## Development Workflow
 
 1. **Plan** — Use ecc:planner agent, identify dependencies and risks, break into phases
@@ -171,7 +180,7 @@ Troubleshoot failures: check test isolation → verify mocks → fix implementat
    - Team/project knowledge (architecture decisions, API changes, runbooks) → the project's existing docs structure
    - If the current task already produces the relevant docs or code comments, do not duplicate the same information elsewhere
    - If there is no obvious project doc location, ask before creating a new top-level file
-5. **Commit** — Conventional commits format, comprehensive PR summaries
+5. **Commit** — Follow Git Rules and use the conventional commit format.
 
 ## Workflow Surface Policy
 
@@ -179,11 +188,22 @@ Troubleshoot failures: check test isolation → verify mocks → fix implementat
 - New workflow contributions should land in `skills/` first.
 - `commands/` is a legacy slash-entry compatibility surface and should only be added or updated when a shim is still required for migration or cross-harness parity.
 
+## Git Rules
+
+- Treat `upstream` as read-only and never push to it.
+- Preserve `main` as the upstream baseline.
+- Use `custom/main` as the customized integration branch.
+- Create feature branches for implementation work.
+- Never force-push.
+- Never discard uncommitted user changes.
+- Request approval before committing, pushing, or merging.
+- Review diffs and run relevant tests before committing.
+
 ## Git Workflow
 
 **Commit format:** `<type>: <description>` — Types: feat, fix, refactor, docs, test, chore, perf, ci
 
-**PR workflow:** Analyze full commit history → draft comprehensive summary → include test plan → push with `-u` flag.
+**PR workflow:** Analyze full commit history → draft comprehensive summary → include test plan → request approval before pushing with the `-u` flag.
 
 ## Architecture Patterns
 
